@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Banking Trojan Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>Android Banking Trojan Detection</h1>
+        <p class="subtitle">
+            Deep Learning based Android Malware Analysis System
+        </p>
+
+        <form action="/predict" method="post" enctype="multipart/form-data">
+            <label class="file-label">
+                Upload Android APK File
+            </label>
+
+            <input type="file" name="apkfile" required>
+
+            <button type="submit">Analyze Application</button>
+        </form>
+
+        {% if result %}
+        <div class="result {{ result_class }}">
+            <h3>Detection Result</h3>
+            <p>{{ result }}</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

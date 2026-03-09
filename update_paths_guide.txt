@@ -1,0 +1,94 @@
+UPDATE PATHS GUIDE
+==================
+After running setup_structure.py, update these lines in your scripts:
+
+══════════════════════════════════════════════════════════════
+IN:  app.py
+══════════════════════════════════════════════════════════════
+ADD at top:
+    from config import PATHS
+
+CHANGE:
+    df = pd.read_csv("Hybrid_dataset.csv")
+TO:
+    df = pd.read_csv(PATHS["dataset"])
+
+CHANGE:
+    model.load_state_dict(torch.load("model_combined.pth", ...))
+TO:
+    model.load_state_dict(torch.load(PATHS["model_combined"], ...))
+
+CHANGE:
+    rf = joblib.load("model_random_forest.pkl")
+TO:
+    rf = joblib.load(PATHS["model_rf"])
+
+CHANGE:
+    ei = torch.load("edge_index.pt")
+TO:
+    ei = torch.load(PATHS["edge_index"])
+
+══════════════════════════════════════════════════════════════
+IN:  training/train_combined.py
+IN:  training/classification_decision.py
+IN:  training/train_gnn.py
+IN:  training/train_lstm.py
+══════════════════════════════════════════════════════════════
+ADD at top:
+    import sys, os
+    sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+    from config import PATHS
+
+CHANGE:
+    df = pd.read_csv("Hybrid_dataset.csv")
+TO:
+    df = pd.read_csv(PATHS["dataset"])
+
+CHANGE:
+    torch.save(model.state_dict(), "model_combined.pth")
+TO:
+    torch.save(model.state_dict(), PATHS["model_combined"])
+
+CHANGE:
+    joblib.dump(rf, "model_random_forest.pkl")
+TO:
+    joblib.dump(rf, PATHS["model_rf"])
+
+══════════════════════════════════════════════════════════════
+IN:  utils/data_augmentation.py
+IN:  utils/active_learning.py
+IN:  utils/semi_supervised.py
+══════════════════════════════════════════════════════════════
+ADD at top:
+    import sys, os
+    sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+    from config import PATHS
+
+CHANGE:
+    INPUT_CSV  = "Hybrid_dataset.csv"
+TO:
+    INPUT_CSV  = PATHS["dataset"]
+
+CHANGE:
+    OUTPUT_CSV = "Hybrid_dataset_augmented.csv"
+TO:
+    OUTPUT_CSV = PATHS["dataset_augmented"]
+
+══════════════════════════════════════════════════════════════
+HOW TO RUN SCRIPTS AFTER RESTRUCTURING
+══════════════════════════════════════════════════════════════
+Always run from the project ROOT folder:
+
+    cd C:\Users\DELL\Desktop\bank
+
+    # Run app
+    streamlit run app.py
+
+    # Run training
+    python training/train_combined.py
+    python training/classification_decision.py
+
+    # Run utils
+    python utils/data_augmentation.py
+    python utils/active_learning.py
+    python utils/semi_supervised.py

@@ -1,0 +1,33 @@
+AUGMENTATION REPORT
+============================================================
+Input  : c:\Users\DELL\Desktop\bank\data\Hybrid_dataset.csv
+Original samples: 3799
+Features: 215
+Benign: 2539  |  Malicious: 1260
+
+STRATEGY 1 — Random Feature Flip
+  Flips per sample : 1–3 random non-critical features
+  Copies per sample: 3
+  Generated        : 11,397 samples
+
+STRATEGY 2 — Malicious Pattern Injection into Benign
+  Top mal features  : 30
+  Benign augmented  : 761 (30%)
+  Generated         : 761 samples (label=0)
+
+STRATEGY 3 — SMOTE-style Interpolation (malicious class)
+  Malicious base samples : 1260
+  KNN k                  : 5
+  Generated              : 800 synthetic malicious
+
+FINAL COMBINED DATASET
+  Original   : 3,799
+  Augmented  : 16,757  (+12,958)
+  Benign     : 10,917
+  Malicious  : 5,840
+  Ratio      : 1.87 : 1
+
+NEXT STEP:
+  Run: python training/train_combined.py
+       python training/classification_decision.py
+  (they auto-detect and use the augmented dataset)
